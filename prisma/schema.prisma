@@ -1,0 +1,125 @@
+// Surprise Gift CMS Schema
+// Source: docs/architecture/SOLUTION_BLUEPRINT.md Section 6
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+// ─── Admin User ───────────────────────────────────────────────────────────────
+
+model AdminUser {
+  id           String   @id @default(cuid())
+  email        String   @unique
+  passwordHash String
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  sessions AdminSession[]
+
+  @@map("admin_users")
+}
+
+// ─── Admin Session ────────────────────────────────────────────────────────────
+
+model AdminSession {
+  id           String   @id @default(cuid())
+  adminUserId  String
+  expiresAt    DateTime
+  createdAt    DateTime @default(now())
+
+  adminUser AdminUser @relation(fields: [adminUserId], references: [id], onDelete: Cascade)
+
+  @@index([adminUserId])
+  @@index([expiresAt])
+  @@map("admin_sessions")
+}
+
+// ─── Media Asset ──────────────────────────────────────────────────────────────
+
+model MediaAsset {
+  id         String   @id @default(cuid())
+  storageKey String   @unique
+  publicUrl  String
+  altText    String   @default("")
+  mimeType   String
+  width      Int
+  height     Int
+  sizeBytes  Int
+  createdAt  DateTime @default(now())
+
+  homepageImages   HomepageImage[]
+  productCategories ProductCategory[]
+  products         Product[]
+
+  @@index([mimeType])
+  @@map("media_assets")
+}
+
+// ─── Homepage Image ───────────────────────────────────────────────────────────
+
+model HomepageImage {
+  id           String   @id @default(cuid())
+  mediaAssetId String
+  title        String
+  altText      String
+  sortOrder    Int      @default(0)
+  isActive     Boolean  @default(true)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  mediaAsset MediaAsset @relation(fields: [mediaAssetId], references: [id], onDelete: Cascade)
+
+  @@index([isActive])
+  @@index([sortOrder])
+  @@map("homepage_images")
+}
+
+// ─── Product Category ─────────────────────────────────────────────────────────
+
+model ProductCategory {
+  id           String   @id @default(cuid())
+  mediaAssetId String
+  title        String
+  description  String
+  ctaLabel     String   @default("Ask on WeChat")
+  sortOrder    Int      @default(0)
+  isActive     Boolean  @default(true)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  mediaAsset MediaAsset  @relation(fields: [mediaAssetId], references: [id], onDelete: Cascade)
+  products   Product[]
+
+  @@index([isActive])
+  @@index([sortOrder])
+  @@map("product_categories")
+}
+
+// ─── Product ──────────────────────────────────────────────────────────────────
+
+model Product {
+  id             String   @id @default(cuid())
+  categoryId     String
+  mediaAssetId   String
+  title          String
+  description    String
+  referencePrice String   @default("")
+  platform       String   @default("")
+  sortOrder      Int      @default(0)
+  isActive       Boolean  @default(true)
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  category   ProductCategory @relation(fields: [categoryId], references: [id], onDelete: Cascade)
+  mediaAsset MediaAsset      @relation(fields: [mediaAssetId], references: [id], onDelete: Cascade)
+
+  @@index([categoryId])
+  @@index([isActive])
+  @@index([sortOrder])
+  @@map("products")
+}

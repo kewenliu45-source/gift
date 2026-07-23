@@ -1,0 +1,131 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* Background colors */
+  --color-bg-primary: #FAF8F5;
+  --color-bg-card: #FFFFFF;
+  --color-bg-blush: #FFF0F0;
+  --color-bg-peach: #FFF5EB;
+  --color-bg-sage: #F0F5F0;
+  --color-bg-paypal: #F0F5FF;
+  --color-bg-mint: #EEF9F2;
+  --color-bg-soft-red: #FFF7F5;
+
+  /* Text colors */
+  --color-text-primary: #2D2D2D;
+  --color-text-secondary: #6B6B6B;
+  --color-text-tertiary: #9B9B9B;
+
+  /* Brand colors */
+  --color-coral: #E8725C;
+  --color-coral-hover: #D4614C;
+  --color-coral-active: #C05540;
+  --color-coral-disabled: #F0B8AE;
+  --color-wechat: #07C160;
+  --color-wechat-hover: #06AD56;
+
+  /* Border colors */
+  --color-border: #E5E2DD;
+  --color-border-light: #F0EDE8;
+  --shadow-soft: 0 18px 55px rgba(80, 52, 38, 0.10);
+  --shadow-card: 0 10px 30px rgba(80, 52, 38, 0.08);
+
+  /* Font */
+  --font-sans: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+@layer base {
+  * {
+    @apply border-[var(--color-border)];
+  }
+
+  html {
+    @apply scroll-smooth;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    color: var(--color-text-primary);
+    background-color: var(--color-bg-primary);
+    background-image:
+      radial-gradient(circle at 12% 0%, rgba(232, 114, 92, 0.08), transparent 28rem),
+      radial-gradient(circle at 90% 18%, rgba(7, 193, 96, 0.05), transparent 22rem);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}
+
+@layer components {
+  /* Button styles */
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 font-semibold transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50;
+  }
+
+  .btn-primary {
+    @apply btn bg-[var(--color-coral)] text-white hover:bg-[var(--color-coral-hover)] active:bg-[var(--color-coral-active)] focus-visible:ring-[var(--color-coral)] rounded-lg px-6 py-3 shadow-sm shadow-red-200;
+  }
+
+  .btn-outline {
+    @apply btn border-2 border-[var(--color-coral)] text-[var(--color-coral)] hover:bg-[var(--color-coral)] hover:text-white rounded-lg px-6 py-3;
+  }
+
+  .btn-wechat {
+    @apply btn bg-[var(--color-wechat)] text-white hover:bg-[var(--color-wechat-hover)] rounded-lg px-6 py-3 shadow-sm shadow-green-200;
+  }
+
+  .btn-ghost {
+    @apply btn text-[var(--color-text-secondary)] hover:bg-gray-100 rounded-lg px-4 py-2;
+  }
+
+  /* Card styles */
+  .card {
+    @apply bg-[var(--color-bg-card)] rounded-lg border border-[var(--color-border-light)];
+    box-shadow: var(--shadow-card);
+  }
+
+  .card-padding {
+    @apply p-6;
+  }
+
+  /* Section styles */
+  .section {
+    @apply py-10 md:py-16;
+  }
+
+  .section-narrow {
+    @apply max-w-4xl mx-auto px-4;
+  }
+
+  .section-wide {
+    @apply max-w-6xl mx-auto px-4;
+  }
+
+  /* Aspect ratio containers */
+  .aspect-category {
+    aspect-ratio: 4/3;
+  }
+
+  .aspect-hero {
+    aspect-ratio: 16/9;
+  }
+
+  .aspect-square {
+    aspect-ratio: 1;
+  }
+
+  /* Image placeholder */
+  .img-placeholder {
+    @apply bg-gray-100 flex items-center justify-center text-[var(--color-text-tertiary)];
+  }
+
+  .soft-panel {
+    @apply rounded-lg border border-[var(--color-border-light)] bg-white/90 backdrop-blur;
+    box-shadow: var(--shadow-soft);
+  }
+
+  .eyebrow {
+    @apply text-sm font-bold uppercase tracking-normal text-[var(--color-coral)];
+  }
+}
