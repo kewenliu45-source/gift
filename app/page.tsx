@@ -8,6 +8,8 @@ import { prisma } from "@/lib/db";
 import { getActiveCategories, getActiveHomepageImages, getFeaturedProducts } from "@/lib/cms";
 import { ProductCard } from "@/components/public/ProductCard";
 
+export const dynamic = "force-dynamic";
+
 export const metadata: Metadata = {
   title: siteConfig.title,
   description: siteConfig.description,
