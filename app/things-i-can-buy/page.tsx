@@ -22,11 +22,30 @@ export const metadata: Metadata = {
   ],
 };
 
+type ThingsICanBuyContent = {
+  categories: Awaited<ReturnType<typeof getActiveCategories>>;
+  allProducts: Awaited<ReturnType<typeof getActiveProducts>>;
+};
+
+async function getThingsICanBuyContent(): Promise<ThingsICanBuyContent> {
+  try {
+    const [categories, allProducts] = await Promise.all([
+      getActiveCategories(prisma),
+      getActiveProducts(prisma),
+    ]);
+
+    return { categories, allProducts };
+  } catch (error) {
+    console.error("Failed to load product showcase content:", error);
+    return {
+      categories: [],
+      allProducts: [],
+    };
+  }
+}
+
 export default async function ThingsICanBuyPage() {
-  const [categories, allProducts] = await Promise.all([
-    getActiveCategories(prisma),
-    getActiveProducts(prisma),
-  ]);
+  const { categories, allProducts } = await getThingsICanBuyContent();
 
   // Group products by category
   const productsByCategory = new Map<string, typeof allProducts>();

@@ -72,12 +72,33 @@ const whyItems = [
   "I care about your experience and satisfaction",
 ];
 
+type HomeContent = {
+  categories: Awaited<ReturnType<typeof getActiveCategories>>;
+  homepageImages: Awaited<ReturnType<typeof getActiveHomepageImages>>;
+  featuredProducts: Awaited<ReturnType<typeof getFeaturedProducts>>;
+};
+
+async function getHomeContent(): Promise<HomeContent> {
+  try {
+    const [categories, homepageImages, featuredProducts] = await Promise.all([
+      getActiveCategories(prisma),
+      getActiveHomepageImages(prisma),
+      getFeaturedProducts(prisma, 8),
+    ]);
+
+    return { categories, homepageImages, featuredProducts };
+  } catch (error) {
+    console.error("Failed to load home content:", error);
+    return {
+      categories: [],
+      homepageImages: [],
+      featuredProducts: [],
+    };
+  }
+}
+
 export default async function HomePage() {
-  const [categories, homepageImages, featuredProducts] = await Promise.all([
-    getActiveCategories(prisma),
-    getActiveHomepageImages(prisma),
-    getFeaturedProducts(prisma, 8),
-  ]);
+  const { categories, homepageImages, featuredProducts } = await getHomeContent();
 
   const heroImage = homepageImages[0]?.imageUrl || "/images/placeholders/hero-1.jpg";
 
